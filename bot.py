@@ -3,6 +3,8 @@ from discord import app_commands
 from discord.ext import commands
 import sqlite3
 from datetime import datetime, timedelta
+import os
+from dotenv import load_dotenv
 import random
 import asyncio
 import logging
@@ -19,7 +21,12 @@ intents.guilds = True
 
 bot = commands.Bot(command_prefix='!', intents=intents)
 
+# --- load .env ---
+
+load_dotenv()
+
 # --- Global Variables and Cooldowns ---
+
 COOLDOWN_TIME = 60  # rob command (seconds)
 BEG_COOLDOWN = 30
 WORK_COOLDOWN = 30
@@ -35,8 +42,8 @@ afk_users = {}
 DAILY_COOLDOWN = timedelta(days=1)
 WEEKLY_COOLDOWN = timedelta(weeks=1)
 
-ERROR_LOG_CHANNEL_ID = 123456789012345678
-BOT_OWNER_ID = 1000964742690652180
+ERROR_LOG_CHANNEL_ID = int(os.getenv("ERROR_LOG_CHANNEL_ID"))
+BOT_OWNER_ID = int(os.getenv("BOT_OWNER_ID"))
 
 funny_afk_messages = [
     "Off to save the world! 🌍",
@@ -1330,5 +1337,6 @@ async def on_ready():
 
 # --- MAIN ---
 if __name__ == "__main__":
+    load_dotenv()
     setup_database()
-    bot.run('MTM3NzIzNDc0MTg1Nzc1MTA3MA.G5y3tv.NBQYKmHuzGDsJaQnCRchFjgYFONsieiDaixUxc')
+    bot.run(os.getenv("BOT_TOKEN"))
