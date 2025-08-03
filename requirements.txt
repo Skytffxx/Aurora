@@ -1,3 +1,4 @@
 discord
 request
 sqlite3
+python-dotenv
