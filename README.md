@@ -59,10 +59,7 @@ Built with [discord.py](https://github.com/Rapptz/discord.py).
     pip install -r requirements.txt
     ```
 
-3. **Configure your bot:**
-    - Rename `.env.example` to `.env` and add your Discord bot token and any API keys.
-
-4. **Run the bot:**
+3. **Run the bot:**
     ```bash
     python main.py
     ```
