@@ -12,6 +12,7 @@ import time
 import math
 import requests
 import traceback
+import time
 
 # Intents setup
 intents = discord.Intents.default()
@@ -20,6 +21,10 @@ intents.message_content = True
 intents.guilds = True
 
 bot = commands.Bot(command_prefix='!', intents=intents)
+
+# --- uptime ---
+
+start_time = time.time()
 
 # --- load .env ---
 
@@ -774,6 +779,33 @@ async def leaderboard(interaction: discord.Interaction):
 
 # --- Utility Commands ---
 
+@bot.tree.command(name="uptime", description="Shows how long the bot has been running.")
+async def uptime(interaction: discord.Interaction):
+    now = time.time()
+    uptime_seconds = int(now - start_time)
+
+    days, remainder = divmod(uptime_seconds, 86400)
+    hours, remainder = divmod(remainder, 3600)
+    minutes, seconds = divmod(remainder, 60)
+
+    uptime_str = (
+        f"📆 **Days:** `{days}`\n"
+        f"⏰ **Hours:** `{hours}`\n"
+        f"🕒 **Minutes:** `{minutes}`\n"
+        f"⏱ **Seconds:** `{seconds}`"
+    )
+
+    embed = discord.Embed(
+        title="🟢 Bot Uptime",
+        description="Here's how long I've been online:",
+        color=discord.Color.blurple()
+    )
+    embed.add_field(name="⏳ Uptime Duration", value=uptime_str, inline=False)
+    embed.set_thumbnail(url="https://em-content.zobj.net/thumbs/120/twitter/322/alarm-clock_23f0.png")
+    embed.set_footer(text="🔌 Powered on and ready to go!")
+
+    await interaction.response.send_message(embed=embed)
+
 @bot.tree.command(name='help', description='Show all bot commands and info')
 async def help_command(interaction: discord.Interaction):
     embed = discord.Embed(
@@ -1274,6 +1306,7 @@ class HelpView(discord.ui.View):
                 "**/ping** — Bot latency\n"
                 "**/help** — This help message\n"
                 "**/afk [reason]** — Set yourself AFK (shows on mention)\n"
+                "**/uptime** — Shows how long the bot has been running.\n"
             )
         )
         await interaction.response.edit_message(embed=embed, view=self)
