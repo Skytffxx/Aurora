@@ -1,0 +1,1 @@
+{"name": "discord-bot","version": "1.0.0","description": "A Discord bot","main": "index.js","scripts": {"start": "node index.js"},"keywords": ["discord", "bot"],"author": "Skytffxx","license": "MIT","dependencies": {"discord.js": "^14.0.0","express": "^4.17.1","dotenv": "^10.0.0"}}
